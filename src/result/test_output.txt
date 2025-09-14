@@ -1,0 +1,40 @@
+Running user API tests...
+=========================
+Test execution started at: Sat Sep 13 23:18:47 +07 2025
+
+=== RUN   TestCreateUser_ValidRequest
+--- FAIL: TestCreateUser_ValidRequest (0.00s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered]
+	panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x2 addr=0x18 pc=0x1044e1be0]
+
+goroutine 19 [running]:
+testing.tRunner.func1.2({0x10463f820, 0x1049d3cc0})
+	/opt/homebrew/Cellar/go/1.24.5/libexec/src/testing/testing.go:1734 +0x1ac
+testing.tRunner.func1()
+	/opt/homebrew/Cellar/go/1.24.5/libexec/src/testing/testing.go:1737 +0x334
+panic({0x10463f820?, 0x1049d3cc0?})
+	/opt/homebrew/Cellar/go/1.24.5/libexec/src/runtime/panic.go:792 +0x124
+go.mongodb.org/mongo-driver/mongo.newCollection(0x0, {0x104532a23, 0x5}, {0x0?, 0x104532aa5?, 0x5?})
+	/Users/keyprichs/go/pkg/mod/go.mongodb.org/mongo-driver@v1.17.4/mongo/collection.go:74 +0xa0
+go.mongodb.org/mongo-driver/mongo.(*Database).Collection(...)
+	/Users/keyprichs/go/pkg/mod/go.mongodb.org/mongo-driver@v1.17.4/mongo/database.go:109
+gofiber-mongo-app/src/module/user.NewUserRepository(...)
+	/Users/keyprichs/devloper-key/golang-fiber-mongo/src/module/user/user_rep.go:20
+gofiber-mongo-app/src/module/user.NewUserService(...)
+	/Users/keyprichs/devloper-key/golang-fiber-mongo/src/module/user/user_srv.go:14
+gofiber-mongo-app/src/module/user.NewUserController()
+	/Users/keyprichs/devloper-key/golang-fiber-mongo/src/module/user/user_ctl.go:17 +0x3c
+gofiber-mongo-app/src/tests.setupTestApp()
+	/Users/keyprichs/devloper-key/golang-fiber-mongo/src/tests/user_test.go:18 +0x30
+gofiber-mongo-app/src/tests.TestCreateUser_ValidRequest(0x1400008b6c0)
+	/Users/keyprichs/devloper-key/golang-fiber-mongo/src/tests/user_test.go:31 +0x30
+testing.tRunner(0x1400008b6c0, 0x1046cae70)
+	/opt/homebrew/Cellar/go/1.24.5/libexec/src/testing/testing.go:1792 +0xe4
+created by testing.(*T).Run in goroutine 1
+	/opt/homebrew/Cellar/go/1.24.5/libexec/src/testing/testing.go:1851 +0x374
+FAIL	gofiber-mongo-app/src/tests	0.248s
+FAIL
+
+Test execution completed at: Sat Sep 13 23:18:48 +07 2025
+=========================

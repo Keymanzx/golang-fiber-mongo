@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  # app:
+  #   build: .
+  #   container_name: gofiber-app
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - mongo
+  #   environment:
+  #     - MONGO_URI=mongodb://mongo:27017
+  #     - MONGO_DB=gofiber_mongo_db
+  #   volumes:
+  #     - .:/app
+  #   restart: always
+
+  mongo:
+    image: mongo
+    container_name: mongo-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+volumes:
+  mongo_data:
