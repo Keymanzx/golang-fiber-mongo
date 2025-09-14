@@ -44,9 +44,6 @@ func main() {
 	// Start background services
 	services.StartUserCountLogger()
 
-	// Start gRPC server
-	services.StartGRPCServer()
-
 	// Register routes
 	routes.SetupRoutes(app)
 
